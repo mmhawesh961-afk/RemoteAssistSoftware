@@ -1,0 +1,37 @@
+{
+  "listen": ":443",
+  "domain": "support.example.com",
+  "data_dir": "/var/lib/remoteassist",
+  "agent_path": "/var/lib/remoteassist/agent/RemoteAssist.exe",
+  "tls": {
+    "mode": "autocert",
+    "cache_dir": "/var/lib/remoteassist/autocert",
+    "email": "soc@example.com"
+  },
+  "branding": {
+    "company": "Example Company",
+    "product": "Remote Assist",
+    "primary_color": "#0b2a4a",
+    "accent_color": "#1e88e5",
+    "logo_file": "",
+    "support_phone": "",
+    "support_email": ""
+  },
+  "limits": {
+    "link_ttl_hours": 24,
+    "max_session_minutes": 120,
+    "default_session_minutes": 120,
+    "duration_options": [15, 30, 60, 120],
+    "consent_timeout_minutes": 5,
+    "tech_session_hours": 12,
+    "login_max_failures": 5,
+    "login_lock_minutes": 15
+  },
+  "technicians": [
+    {
+      "username": "ali",
+      "display_name": "Ali Hassan",
+      "password_hash": "$2a$12$REPLACE_WITH_OUTPUT_OF_remoteassist_hash-password"
+    }
+  ]
+}

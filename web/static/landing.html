@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Product}} — {{.Company}}</title>
+<link rel="icon" href="/logo">
+<link rel="stylesheet" href="/branding.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="/logo" alt="">
+  <div class="brand">{{.Product}}<small>{{.Company}}</small></div>
+</header>
+<main class="wrap landing">
+{{if .Valid}}
+  <div class="card">
+    <h1>Remote support session</h1>
+    <p>Your technician <strong>{{.Technician}}</strong> from <strong>{{.Company}}</strong> has prepared a one-time support session{{if .ClientName}} for <strong>{{.ClientName}}</strong>{{end}}.</p>
+    <a class="btn primary big" href="{{.DownloadURL}}" download>Download {{.Product}}</a>
+    <p class="muted small mt">Windows only. The file is a single program; nothing is installed.</p>
+  </div>
+
+  <div class="card">
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li><strong>Open the downloaded file.</strong> Windows may show a “protected your PC” notice: click <em>More info</em>, then <em>Run anyway</em>.</li>
+      <li><strong>Read the request.</strong> A window names your technician and the company and lets you choose how long the session may last (up to {{.MaxMinutes}} minutes). Click <em>Allow</em> only if you expect this support.</li>
+      <li><strong>Stay in control.</strong> A banner stays on screen for the whole session. Close it or click <em>End session</em> at any time. Your own mouse and keyboard keep working.</li>
+      <li><strong>Done.</strong> When the session ends the program closes and this link stops working. You can delete the file.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>If the program asks for a code</h2>
+    <p>Some browsers rename downloads. If the program asks for a code, type:</p>
+    <div class="code">{{.Code}}</div>
+    <p class="muted small mt">This link and code are valid until {{.ExpiresAt}} and work for one session only.</p>
+  </div>
+{{else}}
+  <div class="card">
+    <h1>This link is no longer valid</h1>
+    <p>Support links work for a single session and expire if unused. Please ask your technician at {{.Company}} for a new one.</p>
+  </div>
+{{end}}
+  <p class="muted small">{{.Company}}{{if .Phone}} · {{.Phone}}{{end}}{{if .Email}} · {{.Email}}{{end}}</p>
+</main>
+</body>
+</html>

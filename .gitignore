@@ -1,0 +1,9 @@
+dist/
+*.exe
+*.pem
+*.log
+links.json
+/data/
+/dev/
+.idea/
+.vscode/

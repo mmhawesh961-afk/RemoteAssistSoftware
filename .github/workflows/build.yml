@@ -1,0 +1,93 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: "1.27.4"
+  # The server URL baked into the agent. Set it as a repository variable
+  # (Settings → Secrets and variables → Actions → Variables) named SERVER_URL,
+  # e.g. https://support.example.com. Falls back to the example below.
+  SERVER_URL: ${{ vars.SERVER_URL || 'https://support.example.com' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact-id: ${{ steps.upload-agent.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build server (linux/amd64)
+        run: CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o dist/remoteassist-linux-amd64 ./server
+
+      - name: Embed Windows resources (icon, version, manifest)
+        run: |
+          cd agent
+          go run github.com/tc-hib/go-winres@latest make --in winres/winres.json
+
+      - name: Build agent (windows/amd64)
+        run: >
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64
+          go build -trimpath
+          -ldflags "-s -w -H windowsgui -X main.serverURL=${SERVER_URL} -X main.buildVersion=${GITHUB_REF_NAME}"
+          -o dist/RemoteAssist.exe ./agent
+
+      - name: Upload server
+        uses: actions/upload-artifact@v4
+        with:
+          name: remoteassist-server-linux-amd64
+          path: dist/remoteassist-linux-amd64
+
+      - id: upload-agent
+        name: Upload agent (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: RemoteAssist-unsigned
+          path: dist/RemoteAssist.exe
+
+  # Signs the agent with SignPath on tagged releases. Inactive until the SignPath
+  # values below are filled in after the Foundation approves the project; see
+  # SIGNING.md. Until then the unsigned artifact from the build job is the output.
+  sign:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') && vars.SIGNPATH_ORGANIZATION_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Submit signing request to SignPath
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: remoteassist
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: remoteassist-exe
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Upload agent (signed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: RemoteAssist-signed
+          path: signed/RemoteAssist.exe

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer</title>
+<link rel="icon" href="/logo">
+<link rel="stylesheet" href="/branding.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="viewer">
+<div class="vbar">
+  <a class="btn sm" href="/console" id="back">◀ Console</a>
+  <strong id="client"></strong>
+  <span class="status" id="host"></span>
+  <span class="spacer"></span>
+  <span class="status" id="status">connecting…</span>
+  <span class="status countdown" id="left"></span>
+  <label for="mon" class="kbd-hint inline">Monitor</label>
+  <select id="mon"></select>
+  <label for="quality" class="kbd-hint inline">Quality</label>
+  <select id="quality"><option value="low">Low (fast)</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+  <button class="btn sm" id="refresh" title="Request a full redraw">Refresh</button>
+  <button class="btn sm" id="fs" title="Fullscreen">Fullscreen</button>
+  <button class="btn sm danger" id="end">End session</button>
+</div>
+<div class="stage" id="stage">
+  <canvas id="screen" tabindex="0" width="1280" height="720"></canvas>
+  <div class="overlay" id="overlay"><div class="box" id="overlayText">Connecting to the session…</div></div>
+</div>
+<script src="/static/viewer.js"></script>
+</body>
+</html>

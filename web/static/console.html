@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console</title>
+<link rel="icon" href="/logo">
+<link rel="stylesheet" href="/branding.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="/logo" alt="">
+  <div class="brand"><span id="product">Support</span><small id="company"></small></div>
+  <div class="spacer"></div>
+  <div class="who" id="who"></div>
+  <button class="btn sm" id="logout">Sign out</button>
+</header>
+
+<main class="wrap grid">
+  <section>
+    <div class="card">
+      <h2>New support link</h2>
+      <p class="muted small">The client downloads a one-time program from the link. It works for one session, expires after <span id="ttl">24</span> h if unused, and the client must click Allow.</p>
+      <form id="create">
+        <label for="client">Client name</label>
+        <input id="client" type="text" maxlength="80" placeholder="e.g. Ahmed – Finance, Company X" required>
+        <label for="note">Note (internal, optional)</label>
+        <textarea id="note" maxlength="500" placeholder="Ticket number, issue summary…"></textarea>
+        <div class="error" id="cerr"></div>
+        <button class="btn primary mt" type="submit" id="cbtn">Create link</button>
+      </form>
+      <div class="result" id="result" hidden>
+        <div class="small muted">Send this link to the client</div>
+        <div class="url mt"><input type="text" id="rurl" readonly><button class="btn" id="rcopy" type="button">Copy</button></div>
+        <div class="row mt"><span class="small muted">Fallback code:</span> <span class="code" id="rcode"></span></div>
+        <div class="small muted mt">Expires <span id="rexp"></span>. <a id="rpreview" href="#" target="_blank" rel="noopener">Preview the client page</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="row between">
+        <h2 class="inline">Links and sessions</h2>
+        <span class="small muted" id="refreshed"></span>
+      </div>
+      <table id="links">
+        <thead><tr><th>Client</th><th>Status</th><th>Session</th><th>Created</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="muted small mt" id="empty" hidden>No links yet.</p>
+    </div>
+  </section>
+</main>
+<script src="/static/console.js"></script>
+</body>
+</html>

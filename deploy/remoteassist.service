@@ -1,0 +1,48 @@
+[Unit]
+Description=Remote Assist relay server (attended remote support)
+Documentation=file:///opt/remoteassist/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=remoteassist
+Group=remoteassist
+ExecStart=/opt/remoteassist/bin/remoteassist -config /etc/remoteassist/config.json
+Restart=on-failure
+RestartSec=5
+Environment=GOMEMLIMIT=256MiB
+
+# Only what a non-root process needs to bind :443.
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+# File system: read-only everywhere except its own data directory.
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/remoteassist
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+UMask=0077
+
+# Kernel surface.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+
+[Install]
+WantedBy=multi-user.target

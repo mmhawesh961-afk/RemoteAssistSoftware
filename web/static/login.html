@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title>
+<link rel="icon" href="/logo">
+<link rel="stylesheet" href="/branding.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="login card">
+  <div class="logo"><img src="/logo" alt=""><div><h1 id="product">Support</h1><div class="muted small" id="company"></div></div></div>
+  <p class="muted small">Technician sign-in</p>
+  <form id="f" autocomplete="on">
+    <label for="u">Username</label>
+    <input id="u" type="text" name="username" autocomplete="username" required autofocus>
+    <label for="p">Password</label>
+    <input id="p" type="password" name="password" autocomplete="current-password" required>
+    <div class="error mt" id="err"></div>
+    <button class="btn primary mt" id="go" type="submit">Sign in</button>
+  </form>
+</div>
+<script src="/static/login.js"></script>
+</body>
+</html>
